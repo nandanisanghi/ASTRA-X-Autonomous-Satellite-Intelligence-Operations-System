@@ -1,0 +1,846 @@
+{
+  "generated": "2026-12-03 18:44:55",
+  "runtime_s": 578.2,
+  "runs_per_case": 3,
+  "summary": [
+    {
+      "fault": "overheat",
+      "label": "Payload electronics thermal runaway",
+      "runs": 6,
+      "ai_detected": 6,
+      "ai_root_cause": 6,
+      "threshold_detected": 6,
+      "median_ai_s": 11.5,
+      "median_root_cause_s": 11.5,
+      "median_threshold_s": 87.0,
+      "median_lead_s": 76.5,
+      "first_diag_wrong": 0
+    },
+    {
+      "fault": "battery_drain",
+      "label": "Abnormal battery discharge (cell degradation)",
+      "runs": 6,
+      "ai_detected": 6,
+      "ai_root_cause": 6,
+      "threshold_detected": 3,
+      "median_ai_s": 8.0,
+      "median_root_cause_s": 12.0,
+      "median_threshold_s": 102.0,
+      "median_lead_s": 96.0,
+      "first_diag_wrong": 0
+    },
+    {
+      "fault": "power_spike",
+      "label": "Over-current on payload power bus",
+      "runs": 6,
+      "ai_detected": 6,
+      "ai_root_cause": 6,
+      "threshold_detected": 0,
+      "median_ai_s": 10.0,
+      "median_root_cause_s": 11.0,
+      "median_threshold_s": null,
+      "median_lead_s": null,
+      "first_diag_wrong": 0
+    },
+    {
+      "fault": "comm_degradation",
+      "label": "RF link degradation (fading / interference)",
+      "runs": 6,
+      "ai_detected": 6,
+      "ai_root_cause": 6,
+      "threshold_detected": 6,
+      "median_ai_s": 30.5,
+      "median_root_cause_s": 30.5,
+      "median_threshold_s": 80.5,
+      "median_lead_s": 50.5,
+      "first_diag_wrong": 0
+    },
+    {
+      "fault": "gyro_drift",
+      "label": "IMU gyroscope bias drift",
+      "runs": 6,
+      "ai_detected": 6,
+      "ai_root_cause": 6,
+      "threshold_detected": 6,
+      "median_ai_s": 12.0,
+      "median_root_cause_s": 12.0,
+      "median_threshold_s": 49.5,
+      "median_lead_s": 34.0,
+      "first_diag_wrong": 0
+    },
+    {
+      "fault": "solar_panel",
+      "label": "Solar array string failure",
+      "runs": 6,
+      "ai_detected": 6,
+      "ai_root_cause": 6,
+      "threshold_detected": 1,
+      "median_ai_s": 40.5,
+      "median_root_cause_s": 41.0,
+      "median_threshold_s": 270.0,
+      "median_lead_s": 265.0,
+      "first_diag_wrong": 0
+    }
+  ],
+  "nominal": {
+    "nominal_steps": 4410,
+    "ai_flag_rate": 0.0,
+    "threshold_flag_rate": 0.00317,
+    "ai_false_episodes": 0,
+    "threshold_false_episodes": 10
+  },
+  "raw": [
+    {
+      "fault": "overheat",
+      "severity": 0.6,
+      "seed": 1006,
+      "ai_detect": 12.0,
+      "ai_diag": 12.0,
+      "edge_detect": 143.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "overheat",
+      "severity": 0.6,
+      "seed": 1023,
+      "ai_detect": 12.0,
+      "ai_diag": 12.0,
+      "edge_detect": 108.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "overheat",
+      "severity": 0.6,
+      "seed": 1040,
+      "ai_detect": 12.0,
+      "ai_diag": 12.0,
+      "edge_detect": 157.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "overheat",
+      "severity": 1.0,
+      "seed": 1010,
+      "ai_detect": 9.0,
+      "ai_diag": 9.0,
+      "edge_detect": 66.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "overheat",
+      "severity": 1.0,
+      "seed": 1027,
+      "ai_detect": 10.0,
+      "ai_diag": 10.0,
+      "edge_detect": 64.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "overheat",
+      "severity": 1.0,
+      "seed": 1044,
+      "ai_detect": 11.0,
+      "ai_diag": 11.0,
+      "edge_detect": 65.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "battery_drain",
+      "severity": 0.6,
+      "seed": 1006,
+      "ai_detect": 8.0,
+      "ai_diag": 12.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "battery_drain",
+      "severity": 0.6,
+      "seed": 1023,
+      "ai_detect": 8.0,
+      "ai_diag": 12.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "battery_drain",
+      "severity": 0.6,
+      "seed": 1040,
+      "ai_detect": 8.0,
+      "ai_diag": 13.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "battery_drain",
+      "severity": 1.0,
+      "seed": 1010,
+      "ai_detect": 6.0,
+      "ai_diag": 9.0,
+      "edge_detect": 107.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "battery_drain",
+      "severity": 1.0,
+      "seed": 1027,
+      "ai_detect": 33.0,
+      "ai_diag": 33.0,
+      "edge_detect": 102.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "battery_drain",
+      "severity": 1.0,
+      "seed": 1044,
+      "ai_detect": 6.0,
+      "ai_diag": 11.0,
+      "edge_detect": 102.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "power_spike",
+      "severity": 0.6,
+      "seed": 1006,
+      "ai_detect": 10.0,
+      "ai_diag": 12.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "power_spike",
+      "severity": 0.6,
+      "seed": 1023,
+      "ai_detect": 10.0,
+      "ai_diag": 11.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "power_spike",
+      "severity": 0.6,
+      "seed": 1040,
+      "ai_detect": 10.0,
+      "ai_diag": 11.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "power_spike",
+      "severity": 1.0,
+      "seed": 1010,
+      "ai_detect": 7.0,
+      "ai_diag": 9.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "power_spike",
+      "severity": 1.0,
+      "seed": 1027,
+      "ai_detect": 16.0,
+      "ai_diag": 16.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "power_spike",
+      "severity": 1.0,
+      "seed": 1044,
+      "ai_detect": 7.0,
+      "ai_diag": 11.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "comm_degradation",
+      "severity": 0.6,
+      "seed": 1006,
+      "ai_detect": 30.0,
+      "ai_diag": 30.0,
+      "edge_detect": 81.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "comm_degradation",
+      "severity": 0.6,
+      "seed": 1023,
+      "ai_detect": 48.0,
+      "ai_diag": 48.0,
+      "edge_detect": 65.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "comm_degradation",
+      "severity": 0.6,
+      "seed": 1040,
+      "ai_detect": 41.0,
+      "ai_diag": 41.0,
+      "edge_detect": 91.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "comm_degradation",
+      "severity": 1.0,
+      "seed": 1010,
+      "ai_detect": 31.0,
+      "ai_diag": 31.0,
+      "edge_detect": 90.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "comm_degradation",
+      "severity": 1.0,
+      "seed": 1027,
+      "ai_detect": 27.0,
+      "ai_diag": 27.0,
+      "edge_detect": 29.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "comm_degradation",
+      "severity": 1.0,
+      "seed": 1044,
+      "ai_detect": 29.0,
+      "ai_diag": 29.0,
+      "edge_detect": 80.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "gyro_drift",
+      "severity": 0.6,
+      "seed": 1006,
+      "ai_detect": 23.0,
+      "ai_diag": 23.0,
+      "edge_detect": 58.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "gyro_drift",
+      "severity": 0.6,
+      "seed": 1023,
+      "ai_detect": 11.0,
+      "ai_diag": 11.0,
+      "edge_detect": 61.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "gyro_drift",
+      "severity": 0.6,
+      "seed": 1040,
+      "ai_detect": 12.0,
+      "ai_diag": 12.0,
+      "edge_detect": 60.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "gyro_drift",
+      "severity": 1.0,
+      "seed": 1010,
+      "ai_detect": 14.0,
+      "ai_diag": 14.0,
+      "edge_detect": 40.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "gyro_drift",
+      "severity": 1.0,
+      "seed": 1027,
+      "ai_detect": 8.0,
+      "ai_diag": 8.0,
+      "edge_detect": 41.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "gyro_drift",
+      "severity": 1.0,
+      "seed": 1044,
+      "ai_detect": 12.0,
+      "ai_diag": 12.0,
+      "edge_detect": 41.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "solar_panel",
+      "severity": 0.6,
+      "seed": 1006,
+      "ai_detect": 117.0,
+      "ai_diag": 117.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "solar_panel",
+      "severity": 0.6,
+      "seed": 1023,
+      "ai_detect": 66.0,
+      "ai_diag": 66.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "solar_panel",
+      "severity": 0.6,
+      "seed": 1040,
+      "ai_detect": 132.0,
+      "ai_diag": 132.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "solar_panel",
+      "severity": 1.0,
+      "seed": 1010,
+      "ai_detect": 5.0,
+      "ai_diag": 5.0,
+      "edge_detect": 270.0,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "solar_panel",
+      "severity": 1.0,
+      "seed": 1027,
+      "ai_detect": 15.0,
+      "ai_diag": 16.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    },
+    {
+      "fault": "solar_panel",
+      "severity": 1.0,
+      "seed": 1044,
+      "ai_detect": 5.0,
+      "ai_diag": 5.0,
+      "edge_detect": null,
+      "first_diag_wrong": false
+    }
+  ],
+  "dual_faults": {
+    "summary": {
+      "cases": 15,
+      "both_found": 15,
+      "with_spurious": 0
+    },
+    "raw": [
+      {
+        "pair": [
+          "overheat",
+          "comm_degradation"
+        ],
+        "seed": 2000,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "overheat": 392,
+          "comm_degradation": 321
+        }
+      },
+      {
+        "pair": [
+          "overheat",
+          "comm_degradation"
+        ],
+        "seed": 2031,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "overheat": 392,
+          "comm_degradation": 315
+        }
+      },
+      {
+        "pair": [
+          "overheat",
+          "comm_degradation"
+        ],
+        "seed": 2062,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "overheat": 391,
+          "comm_degradation": 310
+        }
+      },
+      {
+        "pair": [
+          "overheat",
+          "battery_drain"
+        ],
+        "seed": 2000,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "overheat": 386,
+          "battery_drain": 336
+        }
+      },
+      {
+        "pair": [
+          "overheat",
+          "battery_drain"
+        ],
+        "seed": 2031,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "overheat": 389,
+          "battery_drain": 340
+        }
+      },
+      {
+        "pair": [
+          "overheat",
+          "battery_drain"
+        ],
+        "seed": 2062,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "overheat": 388,
+          "battery_drain": 311
+        }
+      },
+      {
+        "pair": [
+          "power_spike",
+          "gyro_drift"
+        ],
+        "seed": 2000,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "power_spike": 390,
+          "gyro_drift": 336
+        }
+      },
+      {
+        "pair": [
+          "power_spike",
+          "gyro_drift"
+        ],
+        "seed": 2031,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "power_spike": 391,
+          "gyro_drift": 335
+        }
+      },
+      {
+        "pair": [
+          "power_spike",
+          "gyro_drift"
+        ],
+        "seed": 2062,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "power_spike": 375,
+          "gyro_drift": 332
+        }
+      },
+      {
+        "pair": [
+          "solar_panel",
+          "comm_degradation"
+        ],
+        "seed": 2000,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "comm_degradation": 338,
+          "solar_panel": 234
+        }
+      },
+      {
+        "pair": [
+          "solar_panel",
+          "comm_degradation"
+        ],
+        "seed": 2031,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "solar_panel": 270,
+          "comm_degradation": 312
+        }
+      },
+      {
+        "pair": [
+          "solar_panel",
+          "comm_degradation"
+        ],
+        "seed": 2062,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "solar_panel": 269,
+          "comm_degradation": 307
+        }
+      },
+      {
+        "pair": [
+          "battery_drain",
+          "gyro_drift"
+        ],
+        "seed": 2000,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "battery_drain": 389,
+          "gyro_drift": 355
+        }
+      },
+      {
+        "pair": [
+          "battery_drain",
+          "gyro_drift"
+        ],
+        "seed": 2031,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "battery_drain": 387,
+          "gyro_drift": 356
+        }
+      },
+      {
+        "pair": [
+          "battery_drain",
+          "gyro_drift"
+        ],
+        "seed": 2062,
+        "both_found": true,
+        "spurious": [],
+        "steps_named": {
+          "battery_drain": 376,
+          "gyro_drift": 359
+        }
+      }
+    ]
+  },
+  "model_mismatch": {
+    "params": {
+      "noise_scale": 1.5,
+      "solar_scale": 0.92,
+      "load_scale": 1.06,
+      "capacity_scale": 0.9,
+      "tau_scale": 1.2,
+      "temp_bias": 2.0
+    },
+    "runs": 18,
+    "detected": 18,
+    "root_cause": 18,
+    "first_diag_wrong": 0,
+    "per_fault": {
+      "overheat": {
+        "median_ai_s": 23.0,
+        "median_root_cause_s": 24.0
+      },
+      "battery_drain": {
+        "median_ai_s": 28.0,
+        "median_root_cause_s": 31.0
+      },
+      "power_spike": {
+        "median_ai_s": 20.0,
+        "median_root_cause_s": 21.0
+      },
+      "comm_degradation": {
+        "median_ai_s": 31.0,
+        "median_root_cause_s": 31.0
+      },
+      "gyro_drift": {
+        "median_ai_s": 17.0,
+        "median_root_cause_s": 18.0
+      },
+      "solar_panel": {
+        "median_ai_s": 69.0,
+        "median_root_cause_s": 75.0
+      }
+    },
+    "nominal_steps": 4410,
+    "ai_flag_rate": 0.022,
+    "ai_false_episodes": 2,
+    "threshold_false_episodes": 18,
+    "raw": [
+      {
+        "fault": "overheat",
+        "severity": 1.0,
+        "seed": 3000,
+        "ai_detect": 24.0,
+        "ai_diag": 24.0,
+        "edge_detect": 86.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "overheat",
+        "severity": 1.0,
+        "seed": 3013,
+        "ai_detect": 23.0,
+        "ai_diag": 23.0,
+        "edge_detect": 79.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "overheat",
+        "severity": 1.0,
+        "seed": 3026,
+        "ai_detect": 22.0,
+        "ai_diag": 24.0,
+        "edge_detect": 103.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "battery_drain",
+        "severity": 1.0,
+        "seed": 3000,
+        "ai_detect": 28.0,
+        "ai_diag": 31.0,
+        "edge_detect": 35.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "battery_drain",
+        "severity": 1.0,
+        "seed": 3013,
+        "ai_detect": 27.0,
+        "ai_diag": 30.0,
+        "edge_detect": 40.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "battery_drain",
+        "severity": 1.0,
+        "seed": 3026,
+        "ai_detect": 28.0,
+        "ai_diag": 31.0,
+        "edge_detect": 66.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "power_spike",
+        "severity": 1.0,
+        "seed": 3000,
+        "ai_detect": 21.0,
+        "ai_diag": 22.0,
+        "edge_detect": 65.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "power_spike",
+        "severity": 1.0,
+        "seed": 3013,
+        "ai_detect": 20.0,
+        "ai_diag": 20.0,
+        "edge_detect": 285.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "power_spike",
+        "severity": 1.0,
+        "seed": 3026,
+        "ai_detect": 20.0,
+        "ai_diag": 21.0,
+        "edge_detect": 73.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "comm_degradation",
+        "severity": 1.0,
+        "seed": 3000,
+        "ai_detect": 31.0,
+        "ai_diag": 31.0,
+        "edge_detect": 41.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "comm_degradation",
+        "severity": 1.0,
+        "seed": 3013,
+        "ai_detect": 29.0,
+        "ai_diag": 29.0,
+        "edge_detect": 28.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "comm_degradation",
+        "severity": 1.0,
+        "seed": 3026,
+        "ai_detect": 34.0,
+        "ai_diag": 34.0,
+        "edge_detect": 68.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "gyro_drift",
+        "severity": 1.0,
+        "seed": 3000,
+        "ai_detect": 12.0,
+        "ai_diag": 12.0,
+        "edge_detect": 41.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "gyro_drift",
+        "severity": 1.0,
+        "seed": 3013,
+        "ai_detect": 17.0,
+        "ai_diag": 18.0,
+        "edge_detect": 41.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "gyro_drift",
+        "severity": 1.0,
+        "seed": 3026,
+        "ai_detect": 18.0,
+        "ai_diag": 18.0,
+        "edge_detect": 40.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "solar_panel",
+        "severity": 1.0,
+        "seed": 3000,
+        "ai_detect": 69.0,
+        "ai_diag": 75.0,
+        "edge_detect": 63.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "solar_panel",
+        "severity": 1.0,
+        "seed": 3013,
+        "ai_detect": 56.0,
+        "ai_diag": 58.0,
+        "edge_detect": 278.0,
+        "first_diag_wrong": false
+      },
+      {
+        "fault": "solar_panel",
+        "severity": 1.0,
+        "seed": 3026,
+        "ai_detect": 109.0,
+        "ai_diag": 110.0,
+        "edge_detect": 304.0,
+        "first_diag_wrong": false
+      }
+    ]
+  },
+  "classifier_holdout": {
+    "model": "RandomForest (80 trees, depth 14, balanced)",
+    "samples": 29446,
+    "holdout_accuracy": 0.9732,
+    "holdout_macro_f1": 0.9744,
+    "per_class_f1": {
+      "battery_drain": 0.999,
+      "comm_degradation": 0.999,
+      "gyro_drift": 1.0,
+      "nominal": 0.963,
+      "overheat": 1.0,
+      "power_spike": 1.0,
+      "solar_panel": 0.859
+    },
+    "note": "Held-out seeds of the same simulator; optimistic vs. real data."
+  }
+}

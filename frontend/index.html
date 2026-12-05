@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRA-X Mission Control</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◆</span> ASTRA-X <small>Autonomous Satellite Intelligence &amp; Operations</small></div>
+  <div class="clock"><span class="lbl">MISSION T+</span><span id="clock">--:--:--</span></div>
+  <div id="sunBadge" class="badge">SUNLIT</div>
+  <div id="linkBadge" class="badge">LINK</div>
+  <div id="statusPill" class="pill nominal">NOMINAL</div>
+  <div class="health"><span class="lbl">HEALTH</span><b id="healthTop">--</b></div>
+  <div class="spacer"></div>
+  <button id="demoBtn" class="btn primary" title="Run the SIH demo: overheating + communication degradation">▶ Run demo scenario</button>
+  <button id="pauseBtn" class="btn">Pause</button>
+  <label class="ctl">Speed <select id="speedSel"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></label>
+  <label class="ctl">Autonomy <select id="autoSel"><option value="advisory">Advisory</option><option value="semi">Semi-autonomous</option></select></label>
+  <span id="conn" class="conn off" title="server connection">●</span>
+</header>
+
+<div class="layout">
+<nav class="side">
+  <a data-view="overview" class="active">◉ Mission Overview</a>
+  <a data-view="ai">◈ AI Health Analysis</a>
+  <a data-view="twin">⬢ Digital Twin</a>
+  <a data-view="comms">≋ Communication Intel</a>
+  <a data-view="decision">⚖ Decision Centre <span id="pendBadge" class="nb hidden">0</span></a>
+  <a data-view="history">☰ Mission History</a>
+
+  <div class="sim-panel">
+    <h4>Simulation control <span class="tag">ground-truth</span></h4>
+    <label>Fault <select id="faultSel"></select></label>
+    <label>Severity <input id="sevIn" type="range" min="0.2" max="1" step="0.05" value="1"><span id="sevOut">1.00</span></label>
+    <label>Ramp (s) <input id="rampIn" type="range" min="0" max="180" step="10" value="90"><span id="rampOut">90</span></label>
+    <div class="row"><button id="injectBtn" class="btn warn">Inject fault</button><button id="clearBtn" class="btn">Clear all</button></div>
+    <label>Scenario <select id="scenSel"></select></label>
+    <button id="scenBtn" class="btn">Start scenario</button>
+    <label>Plant vs twin <select id="plantSel" title="Make the simulated spacecraft differ from its digital-twin model (noise x1.5, solar -8 %, load +6 %, capacity -10 %, thermal lag +20 %, +2 C bias)">
+      <option value="matched">Matched model</option><option value="mismatch">Model mismatch</option></select></label>
+    <button id="recalBtn" class="btn" title="Start a new commissioning window: the twin re-learns bias / gain / lag from healthy telemetry">Recalibrate twin</button>
+    <div id="calibBox" class="hint"></div>
+    <div id="activeFaults" class="active-faults"></div>
+    <p class="hint">Injected faults are the simulator's hidden truth: the AI only sees telemetry.</p>
+  </div>
+</nav>
+
+<main>
+<!-- ============================================================ OVERVIEW -->
+<section id="view-overview" class="view active">
+  <div class="grid g-top">
+    <div class="card"><h3>Satellite health</h3><canvas id="gauge" class="gauge"></canvas>
+      <div class="mini-stats"><div><span>Anomaly score</span><b id="anomOv">--</b></div><div><span>Active alerts</span><b id="alertCount">0</b></div></div></div>
+    <div class="card alert-card" id="alertCard">
+      <h3>AI alert</h3>
+      <div class="alert-head"><span id="alertStatus" class="pill nominal">NOMINAL</span><span class="risk"><b id="alertRisk">0</b>/100 <small>subsystem risk score</small></span></div>
+      <div class="alert-issue"><span class="lbl">Detected issue</span><div id="alertIssue">No anomalies detected. Telemetry matches the digital twin.</div></div>
+      <div class="lbl">Supporting observations</div><ul id="alertObs" class="obs"></ul>
+      <div class="lbl">AI recommendation</div><div id="alertRec" class="rec">Continue nominal operations.</div>
+      <p class="fine">Risk scores are heuristic indicators, not validated failure probabilities.</p>
+    </div>
+    <div class="card"><h3>Orbit &amp; ground link</h3><canvas id="orbit" class="orbit"></canvas>
+      <div class="mini-stats"><div><span>Orbit phase</span><b id="phaseOv">--</b></div><div><span>Elevation</span><b id="elevOv">--</b></div></div></div>
+  </div>
+  <div class="grid g-subs" id="subCards"></div>
+  <div class="grid g-kpis" id="kpis"></div>
+  <div class="grid g-2">
+    <div class="card"><h3>Thermal <small>measured vs digital-twin expectation</small></h3><canvas id="chThermal" class="chart"></canvas></div>
+    <div class="card"><h3>Power <small>state of charge &amp; bus voltage</small></h3><canvas id="chPower" class="chart"></canvas></div>
+  </div>
+  <div class="grid g-2">
+    <div class="card"><h3>Live event feed</h3><div id="feedOv" class="feed"></div></div>
+    <div class="card"><h3>Hardware-in-the-loop <small>ESP32 sensor node</small></h3><div id="hilBox" class="hil"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ AI -->
+<section id="view-ai" class="view">
+  <div class="grid g-2">
+    <div class="card"><h3>Anomaly score &amp; health <small>Isolation Forest on twin residuals</small></h3><canvas id="chAnom" class="chart"></canvas></div>
+    <div class="card"><h3>Root-cause classifier <small>multi-subsystem correlation</small></h3>
+      <div id="diagBox" class="diag"></div><div id="probBars" class="bars"></div></div>
+  </div>
+  <div class="card"><h3>Residual analysis <small>telemetry − digital twin, normalised by learned noise (z)</small></h3><div id="resTable"></div></div>
+  <h2 class="sec">Predictive forecast <small id="fcHyp"></small></h2>
+  <div class="grid g-2">
+    <div class="card"><h3>Payload temperature</h3><canvas id="fcTp" class="chart"></canvas><div class="ttl" id="ttl-temp_payload"></div></div>
+    <div class="card"><h3>Battery temperature</h3><canvas id="fcTb" class="chart"></canvas><div class="ttl" id="ttl-temp_battery"></div></div>
+    <div class="card"><h3>Battery state of charge</h3><canvas id="fcSoc" class="chart"></canvas><div class="ttl" id="ttl-soc"></div></div>
+    <div class="card"><h3>Attitude error</h3><canvas id="fcAtt" class="chart"></canvas><div class="ttl" id="ttl-att_error"></div></div>
+  </div>
+  <div class="grid g-2">
+    <div class="card"><h3>Detection lead time <small>AI vs onboard fixed thresholds (this session)</small></h3><div id="detTable"></div></div>
+    <div class="card"><h3>Model card</h3><div id="modelCard" class="model-card"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ TWIN -->
+<section id="view-twin" class="view">
+  <div class="grid g-twin">
+    <div class="card twin-card"><h3>Telemetry-connected digital twin <small>drag to orbit · colour = AI subsystem status</small></h3>
+      <div id="twin3d" class="twin3d"><div id="twinFallback" class="fallback">Loading 3D twin… (needs internet for Three.js CDN)</div></div></div>
+    <div class="card"><h3>Twin vs spacecraft</h3><div id="twinCfg" class="cfg"></div><div id="twinTable"></div></div>
+  </div>
+  <div class="card"><h3>What-if simulator <small>propagate the twin with a fault hypothesis and a candidate action</small></h3>
+    <div class="whatif-ctl">
+      <label>Action <select id="wiAction"></select></label>
+      <label>Hypothesis <select id="wiHyp"><option value="diag">Use AI diagnosis</option><option value="none">No fault</option><option value="custom">Custom fault…</option></select></label>
+      <label id="wiFaultL" class="hidden">Fault <select id="wiFault"></select></label>
+      <label id="wiSevL" class="hidden">Severity <input id="wiSev" type="number" min="0.1" max="1" step="0.1" value="0.8"></label>
+      <label>Horizon <select id="wiH"><option>120</option><option selected>180</option><option>300</option></select> s</label>
+      <button id="wiRun" class="btn primary">Run simulation</button>
+      <span id="wiInfo" class="muted"></span>
+    </div>
+    <div class="grid g-4">
+      <div><div class="cap">Payload temp °C</div><canvas id="wiTp" class="chart sm"></canvas></div><div><div class="cap">Battery temp °C</div><canvas id="wiTb" class="chart sm"></canvas></div>
+      <div><div class="cap">Battery SOC %</div><canvas id="wiSoc" class="chart sm"></canvas></div><div><div class="cap">Attitude error °</div><canvas id="wiAtt" class="chart sm"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COMMS -->
+<section id="view-comms" class="view">
+  <div class="grid g-kpis" id="commKpis"></div>
+  <div class="grid g-2">
+    <div class="card"><h3>Channel quality <small>Es/N0 at current symbol rate, C/N0 and 20-s prediction</small></h3><canvas id="chEsn0" class="chart"></canvas></div>
+    <div class="card"><h3>Throughput <small>adaptive vs fixed 8PSK 2/3 @ 1 Msps</small></h3><canvas id="chThr" class="chart"></canvas></div>
+  </div>
+  <div class="grid g-2">
+    <div class="card"><h3>ModCod ladder <small>margin at predicted channel, 1 Msps</small></h3><div id="ladder" class="ladder"></div></div>
+    <div class="card"><h3>Adaptive link control</h3>
+      <label class="switch"><input type="checkbox" id="adaptChk" checked> Adaptive ModCod / symbol-rate selection</label>
+      <div id="commCompare" class="compare"></div>
+      <table class="tbl" id="adviceTbl"><tr><th>Link condition</th><th>AI recommendation</th></tr></table>
+      <p class="fine">Recommends and simulates configurations only. No commands are transmitted to a real satellite.</p>
+    </div>
+  </div>
+  <div class="card"><h3>Frame error rate <small>adaptive vs fixed</small></h3><canvas id="chPer" class="chart short"></canvas></div>
+</section>
+
+<!-- ============================================================ DECISION -->
+<section id="view-decision" class="view">
+  <div class="card autonomy-card"><h3>Autonomy policy</h3>
+    <p><b>Advisory:</b> every action needs operator approval. <b>Semi-autonomous:</b> low-impact actions that violate no constraint in simulation run automatically. Critical actions (payload off, load shedding, safe mode, heater off) <b>always</b> require approval.</p></div>
+  <div id="decPending"></div>
+  <div class="card"><h3>Candidate trajectories <small id="decSimInfo">select "View simulation" on a decision</small></h3>
+    <div class="grid g-4"><div><div class="cap">Payload temp °C</div><canvas id="dsTp" class="chart sm"></canvas></div><div><div class="cap">Battery temp °C</div><canvas id="dsTb" class="chart sm"></canvas></div><div><div class="cap">Battery SOC %</div><canvas id="dsSoc" class="chart sm"></canvas></div><div><div class="cap">Attitude error °</div><canvas id="dsAtt" class="chart sm"></canvas></div></div></div>
+  <div class="grid g-2">
+    <div class="card"><h3>Decision log</h3><div id="decLog"></div></div>
+    <div class="card"><h3>Manual operator commands <small>simulated</small></h3><div id="manualCmds" class="cmds"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ HISTORY -->
+<section id="view-history" class="view">
+  <div class="card"><h3>Mission history</h3>
+    <div class="hist-ctl">
+      <label>Session <select id="hSession"></select></label>
+      <label>Type <select id="hKind"><option value="">All</option><option>fault</option><option>anomaly</option><option>detection</option><option>diagnosis</option><option>decision</option><option>action</option><option>outcome</option><option>comms</option><option>edge</option><option>scenario</option><option>system</option><option>hil</option></select></label>
+      <button id="hRefresh" class="btn">Refresh</button>
+      <a class="btn" href="/api/report" target="_blank">Open mission report</a>
+      <a class="btn" href="/api/telemetry.csv">Export telemetry CSV</a>
+      <button id="resetBtn" class="btn danger">New session</button>
+    </div>
+    <div id="hTable" class="htable"></div>
+  </div>
+</section>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

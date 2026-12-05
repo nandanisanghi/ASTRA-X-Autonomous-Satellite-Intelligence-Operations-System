@@ -1,0 +1,906 @@
+{
+ "dataset": "SMAP",
+ "method": "robust",
+ "threshold": "ndt",
+ "k": 4.0,
+ "channels": 55,
+ "tp": 48,
+ "fp": 19,
+ "fn": 21,
+ "precision": 0.716,
+ "recall": 0.696,
+ "f1": 0.706,
+ "runtime_s": 33.3,
+ "per_channel": [
+  {
+   "chan": "P-1",
+   "spacecraft": "SMAP",
+   "labelled": 3,
+   "tp": 0,
+   "fn": 3,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "S-1",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5570,
+     5678
+    ]
+   ]
+  },
+  {
+   "chan": "E-1",
+   "spacecraft": "SMAP",
+   "labelled": 2,
+   "tp": 1,
+   "fn": 1,
+   "fp": 0,
+   "flagged": [
+    [
+     4982,
+     5087
+    ]
+   ]
+  },
+  {
+   "chan": "E-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 1,
+   "flagged": [
+    [
+     4983,
+     5090
+    ]
+   ]
+  },
+  {
+   "chan": "E-3",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5581,
+     5697
+    ],
+    [
+     6709,
+     6828
+    ]
+   ]
+  },
+  {
+   "chan": "E-4",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 1,
+   "flagged": [
+    [
+     4986,
+     5092
+    ]
+   ]
+  },
+  {
+   "chan": "E-5",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 1,
+   "flagged": [
+    [
+     4984,
+     5086
+    ]
+   ]
+  },
+  {
+   "chan": "E-6",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5573,
+     5680
+    ]
+   ]
+  },
+  {
+   "chan": "E-7",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5424,
+     5526
+    ]
+   ]
+  },
+  {
+   "chan": "E-8",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     4986,
+     5097
+    ],
+    [
+     5835,
+     5961
+    ]
+   ]
+  },
+  {
+   "chan": "E-9",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     4989,
+     5103
+    ],
+    [
+     5581,
+     5757
+    ]
+   ]
+  },
+  {
+   "chan": "E-10",
+   "spacecraft": "SMAP",
+   "labelled": 2,
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4979,
+     5089
+    ],
+    [
+     5579,
+     5694
+    ],
+    [
+     5823,
+     5931
+    ]
+   ]
+  },
+  {
+   "chan": "E-11",
+   "spacecraft": "SMAP",
+   "labelled": 2,
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4984,
+     5086
+    ],
+    [
+     5585,
+     5691
+    ]
+   ]
+  },
+  {
+   "chan": "E-12",
+   "spacecraft": "SMAP",
+   "labelled": 2,
+   "tp": 1,
+   "fn": 1,
+   "fp": 0,
+   "flagged": [
+    [
+     4981,
+     5088
+    ]
+   ]
+  },
+  {
+   "chan": "E-13",
+   "spacecraft": "SMAP",
+   "labelled": 3,
+   "tp": 0,
+   "fn": 3,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "A-1",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4700,
+     4805
+    ]
+   ]
+  },
+  {
+   "chan": "D-1",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5574,
+     5690
+    ],
+    [
+     6621,
+     6728
+    ]
+   ]
+  },
+  {
+   "chan": "P-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     6313,
+     6417
+    ]
+   ]
+  },
+  {
+   "chan": "P-3",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5799,
+     5903
+    ],
+    [
+     6310,
+     6609
+    ]
+   ]
+  },
+  {
+   "chan": "D-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4659,
+     4773
+    ],
+    [
+     8465,
+     8577
+    ]
+   ]
+  },
+  {
+   "chan": "D-3",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     3240,
+     3352
+    ],
+    [
+     5315,
+     5448
+    ],
+    [
+     7066,
+     7176
+    ],
+    [
+     8216,
+     8331
+    ]
+   ]
+  },
+  {
+   "chan": "D-4",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     3195,
+     3315
+    ],
+    [
+     5235,
+     5361
+    ],
+    [
+     7529,
+     7629
+    ]
+   ]
+  },
+  {
+   "chan": "A-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "A-3",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "A-4",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "G-1",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "G-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     3991,
+     4096
+    ]
+   ]
+  },
+  {
+   "chan": "D-5",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     1925,
+     2033
+    ],
+    [
+     4766,
+     4872
+    ]
+   ]
+  },
+  {
+   "chan": "D-6",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 2,
+   "flagged": [
+    [
+     1988,
+     2097
+    ],
+    [
+     4870,
+     4975
+    ],
+    [
+     6608,
+     6716
+    ]
+   ]
+  },
+  {
+   "chan": "D-7",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5002,
+     5124
+    ],
+    [
+     5416,
+     5538
+    ],
+    [
+     5693,
+     5815
+    ],
+    [
+     6050,
+     6172
+    ],
+    [
+     6341,
+     6460
+    ],
+    [
+     6734,
+     6853
+    ],
+    [
+     6995,
+     7114
+    ],
+    [
+     7314,
+     7433
+    ]
+   ]
+  },
+  {
+   "chan": "F-1",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 1,
+   "flagged": [
+    [
+     7482,
+     7587
+    ]
+   ]
+  },
+  {
+   "chan": "P-4",
+   "spacecraft": "SMAP",
+   "labelled": 3,
+   "tp": 2,
+   "fn": 1,
+   "fp": 0,
+   "flagged": [
+    [
+     982,
+     1088
+    ],
+    [
+     2221,
+     2325
+    ]
+   ]
+  },
+  {
+   "chan": "G-3",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4162,
+     4267
+    ]
+   ]
+  },
+  {
+   "chan": "T-1",
+   "spacecraft": "SMAP",
+   "labelled": 2,
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "T-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "D-8",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4336,
+     4441
+    ]
+   ]
+  },
+  {
+   "chan": "D-9",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     6443,
+     6555
+    ]
+   ]
+  },
+  {
+   "chan": "F-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     344,
+     445
+    ],
+    [
+     6064,
+     6167
+    ],
+    [
+     6763,
+     6885
+    ]
+   ]
+  },
+  {
+   "chan": "G-4",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4657,
+     4761
+    ]
+   ]
+  },
+  {
+   "chan": "T-3",
+   "spacecraft": "SMAP",
+   "labelled": 2,
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     2107,
+     2211
+    ],
+    [
+     5202,
+     5306
+    ]
+   ]
+  },
+  {
+   "chan": "D-11",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     2112,
+     2228
+    ],
+    [
+     4271,
+     4385
+    ]
+   ]
+  },
+  {
+   "chan": "D-12",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     6288,
+     6405
+    ],
+    [
+     7295,
+     7412
+    ]
+   ]
+  },
+  {
+   "chan": "B-1",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5046,
+     5160
+    ]
+   ]
+  },
+  {
+   "chan": "G-6",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5622,
+     5736
+    ]
+   ]
+  },
+  {
+   "chan": "G-7",
+   "spacecraft": "SMAP",
+   "labelled": 3,
+   "tp": 3,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     3663,
+     3769
+    ],
+    [
+     5030,
+     5138
+    ],
+    [
+     7551,
+     7736
+    ]
+   ]
+  },
+  {
+   "chan": "P-7",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5305,
+     5409
+    ],
+    [
+     5720,
+     5828
+    ],
+    [
+     6037,
+     6139
+    ],
+    [
+     6392,
+     6505
+    ]
+   ]
+  },
+  {
+   "chan": "R-1",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4509,
+     4615
+    ]
+   ]
+  },
+  {
+   "chan": "A-5",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     2730,
+     2842
+    ]
+   ]
+  },
+  {
+   "chan": "A-6",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     1870,
+     1982
+    ]
+   ]
+  },
+  {
+   "chan": "A-7",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 3,
+   "flagged": [
+    [
+     1573,
+     1683
+    ],
+    [
+     2462,
+     2567
+    ],
+    [
+     4813,
+     4916
+    ]
+   ]
+  },
+  {
+   "chan": "D-13",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5061,
+     5264
+    ]
+   ]
+  },
+  {
+   "chan": "P-2",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     6313,
+     6417
+    ]
+   ]
+  },
+  {
+   "chan": "A-8",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     71,
+     183
+    ],
+    [
+     8171,
+     8289
+    ]
+   ]
+  },
+  {
+   "chan": "A-9",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 2,
+   "flagged": [
+    [
+     189,
+     307
+    ],
+    [
+     3428,
+     3533
+    ],
+    [
+     8170,
+     8318
+    ]
+   ]
+  },
+  {
+   "chan": "F-3",
+   "spacecraft": "SMAP",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     5582,
+     5700
+    ]
+   ]
+  }
+ ]
+}

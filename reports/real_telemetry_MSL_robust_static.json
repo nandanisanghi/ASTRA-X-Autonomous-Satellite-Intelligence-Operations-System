@@ -1,0 +1,549 @@
+{
+ "dataset": "MSL",
+ "method": "robust",
+ "threshold": "static",
+ "k": 4.0,
+ "channels": 27,
+ "tp": 18,
+ "fp": 29,
+ "fn": 18,
+ "precision": 0.383,
+ "recall": 0.5,
+ "f1": 0.434,
+ "runtime_s": 0.3,
+ "per_channel": [
+  {
+   "chan": "M-6",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     1010,
+     2048
+    ]
+   ]
+  },
+  {
+   "chan": "M-1",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 3,
+   "flagged": [
+    [
+     380,
+     386
+    ],
+    [
+     640,
+     650
+    ],
+    [
+     729,
+     734
+    ]
+   ]
+  },
+  {
+   "chan": "M-2",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 7,
+   "flagged": [
+    [
+     243,
+     266
+    ],
+    [
+     318,
+     320
+    ],
+    [
+     353,
+     362
+    ],
+    [
+     504,
+     544
+    ],
+    [
+     619,
+     623
+    ],
+    [
+     680,
+     698
+    ],
+    [
+     1160,
+     1192
+    ],
+    [
+     1284,
+     1290
+    ],
+    [
+     1323,
+     1333
+    ],
+    [
+     1364,
+     1378
+    ],
+    [
+     1406,
+     1425
+    ],
+    [
+     1497,
+     1516
+    ],
+    [
+     1540,
+     1556
+    ],
+    [
+     1584,
+     1603
+    ],
+    [
+     1631,
+     1642
+    ],
+    [
+     1674,
+     1692
+    ],
+    [
+     1718,
+     1736
+    ],
+    [
+     1761,
+     1779
+    ],
+    [
+     1806,
+     1823
+    ],
+    [
+     1848,
+     1859
+    ],
+    [
+     1890,
+     1903
+    ],
+    [
+     1930,
+     1941
+    ],
+    [
+     1971,
+     1977
+    ],
+    [
+     2010,
+     2024
+    ],
+    [
+     2052,
+     2058
+    ],
+    [
+     2091,
+     2105
+    ],
+    [
+     2133,
+     2150
+    ],
+    [
+     2185,
+     2200
+    ],
+    [
+     2228,
+     2244
+    ],
+    [
+     2274,
+     2276
+    ]
+   ]
+  },
+  {
+   "chan": "S-2",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     905,
+     1286
+    ]
+   ]
+  },
+  {
+   "chan": "P-10",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     4617,
+     6099
+    ]
+   ]
+  },
+  {
+   "chan": "T-4",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "T-5",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     1212,
+     1603
+    ]
+   ]
+  },
+  {
+   "chan": "F-7",
+   "spacecraft": "MSL",
+   "labelled": 3,
+   "tp": 0,
+   "fn": 3,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "M-3",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "M-4",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "M-5",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "P-15",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 5,
+   "flagged": [
+    [
+     220,
+     269
+    ],
+    [
+     581,
+     619
+    ],
+    [
+     717,
+     746
+    ],
+    [
+     1158,
+     1192
+    ],
+    [
+     1270,
+     1311
+    ],
+    [
+     1397,
+     1489
+    ]
+   ]
+  },
+  {
+   "chan": "C-1",
+   "spacecraft": "MSL",
+   "labelled": 2,
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "C-2",
+   "spacecraft": "MSL",
+   "labelled": 2,
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     208,
+     2050
+    ]
+   ]
+  },
+  {
+   "chan": "T-12",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 2,
+   "flagged": [
+    [
+     626,
+     642
+    ],
+    [
+     1023,
+     1035
+    ],
+    [
+     1469,
+     1480
+    ]
+   ]
+  },
+  {
+   "chan": "T-13",
+   "spacecraft": "MSL",
+   "labelled": 2,
+   "tp": 0,
+   "fn": 2,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "F-4",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 5,
+   "flagged": [
+    [
+     494,
+     517
+    ],
+    [
+     1421,
+     1433
+    ],
+    [
+     2141,
+     2162
+    ],
+    [
+     2579,
+     2585
+    ],
+    [
+     3040,
+     3069
+    ]
+   ]
+  },
+  {
+   "chan": "F-5",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     3588,
+     3623
+    ],
+    [
+     3667,
+     3706
+    ]
+   ]
+  },
+  {
+   "chan": "D-14",
+   "spacecraft": "MSL",
+   "labelled": 2,
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     1634,
+     2431
+    ]
+   ]
+  },
+  {
+   "chan": "T-9",
+   "spacecraft": "MSL",
+   "labelled": 2,
+   "tp": 1,
+   "fn": 1,
+   "fp": 0,
+   "flagged": [
+    [
+     931,
+     966
+    ]
+   ]
+  },
+  {
+   "chan": "P-14",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "flagged": [
+    [
+     6,
+     6099
+    ]
+   ]
+  },
+  {
+   "chan": "T-8",
+   "spacecraft": "MSL",
+   "labelled": 2,
+   "tp": 1,
+   "fn": 1,
+   "fp": 4,
+   "flagged": [
+    [
+     160,
+     165
+    ],
+    [
+     233,
+     252
+    ],
+    [
+     886,
+     923
+    ],
+    [
+     1373,
+     1380
+    ],
+    [
+     1504,
+     1510
+    ]
+   ]
+  },
+  {
+   "chan": "P-11",
+   "spacecraft": "MSL",
+   "labelled": 2,
+   "tp": 1,
+   "fn": 1,
+   "fp": 0,
+   "flagged": [
+    [
+     1250,
+     1305
+    ]
+   ]
+  },
+  {
+   "chan": "D-15",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "D-16",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 0,
+   "fn": 1,
+   "fp": 0,
+   "flagged": []
+  },
+  {
+   "chan": "M-7",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 1,
+   "flagged": [
+    [
+     240,
+     259
+    ],
+    [
+     956,
+     1077
+    ]
+   ]
+  },
+  {
+   "chan": "F-8",
+   "spacecraft": "MSL",
+   "labelled": 1,
+   "tp": 1,
+   "fn": 0,
+   "fp": 2,
+   "flagged": [
+    [
+     402,
+     415
+    ],
+    [
+     968,
+     984
+    ],
+    [
+     1992,
+     2128
+    ]
+   ]
+  }
+ ]
+}
